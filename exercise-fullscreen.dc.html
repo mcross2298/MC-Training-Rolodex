@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Design comp — full-screen exercise layouts</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* Design comp only: not deployed (*.dc.html is stripped by pages.yml).
+   Four directions for a full-screen in-session exercise view, drawn on the
+   app's own tokens (--ink-* ramp, gold accent, Archivo/Manrope). Static. */
+body{background:var(--ink-1);color:var(--text);font-family:var(--font-ui);margin:0;padding:32px 24px 64px;}
+.intro{max-width:1680px;margin:0 auto 32px;}
+.intro h1{font-family:var(--font-display);font-size:28px;margin:0 0 8px;}
+.intro p{color:var(--ink-8);font-size:15px;line-height:1.5;max-width:900px;margin:0;}
+.board{display:flex;flex-wrap:wrap;gap:40px;justify-content:center;max-width:1760px;margin:0 auto;}
+.col{display:flex;flex-direction:column;align-items:center;gap:16px;width:390px;}
+.col h2{font-family:var(--font-display);font-size:20px;margin:0;align-self:flex-start;}
+.col h2 b{color:var(--accent);}
+.col .why{font-size:14px;color:var(--ink-8);line-height:1.45;align-self:flex-start;margin:0;}
+.col ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink-7);line-height:1.5;align-self:flex-start;}
+.phone{position:relative;width:390px;height:844px;background:var(--ink-0);border-radius:44px;overflow:hidden;
+  box-shadow:0 0 0 10px var(--ink-3),0 0 0 11px var(--ink-4),0 30px 60px rgba(0,0,0,.6);display:flex;flex-direction:column;}
+.notch{height:47px;flex:0 0 47px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 6px;font-size:13px;font-weight:700;color:var(--ink-8);}
+.home-ind{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:var(--ink-8);opacity:.6;}
+.mono{font-variant-numeric:tabular-nums;}
+
+/* Shared session bar (thin, replaces toolbar + bottom nav during a session) */
+.sbar{display:flex;align-items:center;gap:8px;padding:4px 16px 8px;}
+.sbar .x{width:48px;height:48px;border-radius:24px;border:1px solid var(--ink-4);background:var(--ink-2);color:var(--ink-8);display:grid;place-items:center;font-size:18px;}
+.sbar .meta{flex:1;min-width:0;}
+.sbar .meta b{display:block;font-size:13px;color:var(--ink-8);font-weight:700;}
+.sbar .meta span{font-size:13px;color:var(--ink-7);}
+.sbar .more{width:48px;height:48px;border-radius:24px;border:1px solid var(--ink-4);background:var(--ink-2);color:var(--ink-8);display:grid;place-items:center;font-size:20px;}
+.prog{display:flex;gap:4px;padding:0 16px;}
+.prog i{flex:1;height:4px;border-radius:2px;background:var(--ink-4);}
+.prog i.d{background:var(--success,#34d399);}
+.prog i.c{background:var(--accent);}
+
+/* ===== A. FOCUS STAGE ===== */
+.a-body{flex:1;display:flex;flex-direction:column;padding:16px 16px 0;}
+.a-tag{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;}
+.a-name{font-family:var(--font-display);font-size:34px;line-height:1.05;font-weight:800;margin:8px 0 4px;}
+.a-pres{font-size:15px;color:var(--ink-8);}
+.a-pres b{color:var(--text);}
+.a-hint{margin-top:8px;font-size:13px;color:var(--ink-7);}
+.a-hint em{color:var(--success,#34d399);font-style:normal;font-weight:700;}
+.a-setno{margin:24px 0 8px;font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--ink-7);text-transform:uppercase;}
+.a-dots{display:flex;gap:8px;margin-bottom:16px;}
+.a-dots i{width:40px;height:8px;border-radius:4px;background:var(--ink-4);}
+.a-dots i.d{background:var(--success,#34d399);} .a-dots i.c{background:var(--accent);}
+.a-step{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;background:var(--ink-2);border:1px solid var(--ink-4);border-radius:20px;height:112px;margin-bottom:12px;}
+.a-step button{height:112px;background:none;border:0;color:var(--ink-8);font-size:30px;font-weight:300;}
+.a-step .v{text-align:center;}
+.a-step .v b{display:block;font-family:var(--font-display);font-size:52px;line-height:1;font-weight:800;}
+.a-step .v span{font-size:13px;color:var(--ink-7);font-weight:700;letter-spacing:.06em;text-transform:uppercase;}
+.a-cta{margin-top:auto;padding:16px 0 34px;}
+.a-cta .go{width:100%;height:72px;border-radius:36px;border:0;background:var(--accent);color:#1c1a17;font-family:var(--font-display);font-size:20px;font-weight:800;}
+.a-next{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:0 8px;font-size:13px;color:var(--ink-7);}
+.a-next b{color:var(--ink-8);}
+
+/* ===== B. SET LADDER ===== */
+.b-head{padding:12px 16px 8px;}
+.b-name{font-family:var(--font-display);font-size:28px;line-height:1.1;font-weight:800;margin:0;}
+.b-sub{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;}
+.chip{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:16px;background:var(--ink-2);border:1px solid var(--ink-4);font-size:13px;font-weight:700;color:var(--ink-8);}
+.chip.g{color:var(--accent);border-color:rgba(var(--accent-rgb),.4);}
+.b-cols{display:grid;grid-template-columns:48px 1fr 1fr 72px;gap:8px;padding:12px 16px 4px;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--ink-7);text-transform:uppercase;}
+.b-list{flex:1;padding:0 16px;display:flex;flex-direction:column;gap:8px;}
+.b-row{display:grid;grid-template-columns:48px 1fr 1fr 72px;gap:8px;align-items:center;height:80px;}
+.b-row .n{font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--ink-7);text-align:center;}
+.b-row .f{height:72px;border-radius:16px;background:var(--ink-2);border:1px solid var(--ink-4);display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.b-row .f b{font-family:var(--font-display);font-size:28px;font-weight:800;}
+.b-row .f small{font-size:11px;color:var(--ink-7);font-weight:700;}
+.b-row .ck{height:72px;border-radius:16px;border:2px solid var(--ink-5);display:grid;place-items:center;font-size:26px;color:var(--ink-6);}
+.b-row.done .f{background:rgba(52,211,153,.08);border-color:rgba(52,211,153,.3);}
+.b-row.done .ck{background:var(--success,#34d399);border-color:var(--success,#34d399);color:#062013;}
+.b-row.done .n{color:var(--success,#34d399);}
+.b-row.cur .f{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);}
+.b-row.cur .ck{border-color:var(--accent);color:var(--accent);}
+.b-row.cur .n{color:var(--accent);}
+.b-row.ghost .f b{color:var(--ink-6);font-style:italic;}
+.b-rest{margin:8px 16px 0;height:64px;border-radius:16px;background:rgba(var(--accent-rgb),.1);border:1px solid rgba(var(--accent-rgb),.35);display:flex;align-items:center;justify-content:space-between;padding:0 16px;}
+.b-rest b{font-family:var(--font-display);font-size:30px;color:var(--accent);}
+.b-rest span{font-size:13px;color:var(--ink-8);font-weight:700;}
+.b-foot{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:12px 16px 34px;border-top:1px solid var(--ink-3);margin-top:12px;}
+.b-foot button{height:56px;border-radius:16px;background:var(--ink-2);border:1px solid var(--ink-4);color:var(--ink-8);font-weight:800;font-size:15px;}
+.b-foot button.pri{background:var(--accent);color:#1c1a17;border:0;}
+
+/* ===== C. REST TAKEOVER ===== */
+.c-top{padding:8px 16px 0;}
+.c-small{font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--success,#34d399);text-transform:uppercase;}
+.c-logged{font-size:15px;color:var(--ink-8);margin-top:4px;}
+.c-logged b{color:var(--text);}
+.c-ring{position:relative;width:300px;height:300px;margin:24px auto 8px;}
+.c-ring svg{width:300px;height:300px;transform:rotate(-90deg);}
+.c-ring .t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.c-ring .t b{font-family:var(--font-display);font-size:84px;font-weight:800;line-height:1;}
+.c-ring .t span{font-size:13px;font-weight:800;letter-spacing:.1em;color:var(--ink-7);text-transform:uppercase;margin-top:8px;}
+.c-adj{display:flex;justify-content:center;gap:16px;}
+.c-adj button{width:96px;height:56px;border-radius:28px;background:var(--ink-2);border:1px solid var(--ink-4);color:var(--ink-8);font-weight:800;font-size:16px;}
+.c-up{margin:auto 16px 0;border-radius:24px;background:var(--ink-2);border:1px solid var(--ink-4);padding:16px;}
+.c-up small{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--accent);text-transform:uppercase;}
+.c-up h3{font-family:var(--font-display);font-size:22px;margin:4px 0 4px;}
+.c-up p{margin:0;font-size:15px;color:var(--ink-8);}
+.c-up p b{color:var(--text);}
+.c-cta{padding:12px 16px 34px;display:grid;grid-template-columns:1fr 2fr;gap:8px;}
+.c-cta button{height:64px;border-radius:32px;font-weight:800;font-size:16px;border:1px solid var(--ink-4);background:var(--ink-2);color:var(--ink-8);}
+.c-cta button.pri{background:var(--accent);border:0;color:#1c1a17;font-family:var(--font-display);font-size:18px;}
+
+/* ===== D. BLOCK PAGER (supersets / tri-sets) ===== */
+.d-head{padding:8px 16px 0;display:flex;justify-content:space-between;align-items:center;}
+.d-head .ty{font-size:13px;font-weight:800;letter-spacing:.08em;color:#c084fc;text-transform:uppercase;}
+.d-head .rd{font-size:13px;font-weight:800;color:var(--ink-8);}
+.d-rounds{display:flex;gap:8px;padding:8px 16px 0;}
+.d-rounds i{flex:1;height:40px;border-radius:12px;border:2px solid rgba(192,132,252,.45);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800;color:var(--ink-7);}
+.d-rounds i.d{background:#c084fc;border-color:#c084fc;color:#1c1a17;}
+.d-rounds i.c{border-color:#c084fc;color:#e9d5ff;}
+.d-tabs{display:flex;gap:8px;padding:16px 16px 0;}
+.d-tabs span{flex:1;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:800;background:var(--ink-2);border:1px solid var(--ink-4);color:var(--ink-7);}
+.d-tabs span.on{background:rgba(192,132,252,.14);border-color:#c084fc;color:#f3e8ff;}
+.d-tabs span.dn{color:var(--success,#34d399);border-color:rgba(52,211,153,.4);}
+.d-stage{flex:1;position:relative;overflow:hidden;margin-top:16px;}
+.d-card{position:absolute;top:0;bottom:0;width:318px;border-radius:28px;background:var(--ink-2);border:1px solid var(--ink-4);padding:20px;display:flex;flex-direction:column;}
+.d-card.main{left:16px;border-color:#c084fc;box-shadow:0 0 0 1px #c084fc;}
+.d-card.peek{left:346px;opacity:.55;}
+.d-card .lbl{font-family:var(--font-display);font-size:16px;font-weight:800;color:#c084fc;}
+.d-card h3{font-family:var(--font-display);font-size:28px;line-height:1.1;margin:8px 0 4px;}
+.d-card .rx{font-size:15px;color:var(--ink-8);}
+.d-card .st{display:block;font-size:13px;color:var(--ink-7);margin-top:4px;}
+.d-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;}
+.d-pair div{height:88px;border-radius:18px;background:var(--ink-1);border:1px solid var(--ink-4);display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.d-pair b{font-family:var(--font-display);font-size:36px;font-weight:800;}
+.d-pair small{font-size:11px;font-weight:800;color:var(--ink-7);letter-spacing:.08em;text-transform:uppercase;}
+.d-card .go{margin-top:12px;height:64px;border-radius:32px;border:0;background:#c084fc;color:#1c1a17;font-family:var(--font-display);font-size:18px;font-weight:800;}
+.d-foot{padding:16px 16px 34px;font-size:13px;color:var(--ink-7);text-align:center;}
+.d-foot b{color:var(--ink-8);}
+
+/* ===== Current (for reference) ===== */
+.ref{max-width:1680px;margin:56px auto 0;}
+.ref h2{font-family:var(--font-display);font-size:20px;margin:0 0 8px;}
+.ref p{color:var(--ink-8);font-size:14px;line-height:1.5;max-width:900px;}
+</style>
+</head>
+<body>
+<div class="intro">
+  <p style="margin:0 0 16px;padding:12px 16px;border:1px solid rgba(var(--accent-rgb),.4);border-radius:12px;color:var(--text);">
+    <b>Status (2026-12-03): first-round draft, superseded.</b> The current mocks, an interactive demo and the decisions live on the design canvas
+    "Full-screen exercise view — design directions" and the doc "Full-screen exercise view — layered recommendations".
+    Decided since this draft: tap an exercise to open it full-screen, always on; bottom nav hidden in a session;
+    base layout recommended as a Hybrid (B's ladder + A's one Log button); supersets and tri-sets keep today's grouped card (D is dropped).
+  </p>
+  <h1>Full-screen exercise view — four directions</h1>
+  <p>Today a session is a scrolling list of compact cards; tapping one expands a set table inside the card, with the session toolbar on top and the five-tab nav underneath (on a 390 × 844 screen that chrome is roughly a fifth of the height). Each direction below gives the current exercise the whole screen instead. All four keep the existing data model — <code>mc_setlog_v1</code> ticks, suggested-load ghosts, one <code>TMR</code> rest timer, <code>planFor()</code> for + Set / Skip — and differ only in how the screen is laid out. Static comp, 390 × 844, dark theme, touch targets ≥ 48px.</p>
+</div>
+
+<div class="board">
+
+<!-- ================= A ================= -->
+<div class="col">
+  <h2><b>A.</b> Focus Stage</h2>
+  <p class="why">One set at a time. The exercise name is the headline, the next set's load and reps are two huge steppers, and one thumb-zone button logs it. Swipe left/right to move between exercises.</p>
+  <div class="phone">
+    <div class="notch"><span>9:41</span><span>●●● ▮</span></div>
+    <div class="sbar"><div class="x">✕</div><div class="meta"><b class="mono">24:18 · Exercise 3 of 10</b><span>Chest &amp; Triceps — Strength Pyramid</span></div><div class="more">⋯</div></div>
+    <div class="prog"><i class="d"></i><i class="d"></i><i class="c"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="a-body">
+      <span class="a-tag">● Pyramid · Rest 90s</span>
+      <div class="a-name">Barbell Floor Press</div>
+      <div class="a-pres"><b>12 · 10 · 8 · 6</b> &nbsp;·&nbsp; Last: 135 × 12, 10, 8, 6</div>
+      <div class="a-hint">Goal: <em>+5 lb</em> — you hit every rep last time</div>
+      <div class="a-setno">Set 2 of 4</div>
+      <div class="a-dots"><i class="d"></i><i class="c"></i><i></i><i></i></div>
+      <div class="a-step"><button>−</button><div class="v"><b class="mono">140</b><span>lb</span></div><button>+</button></div>
+      <div class="a-step"><button>−</button><div class="v"><b class="mono">10</b><span>reps</span></div><button>+</button></div>
+      <div class="a-cta">
+        <button class="go">Log set 2 ✓</button>
+        <div class="a-next"><span>‹ Slight Incline DB</span><span>Next: <b>Pec Deck</b> ›</span></div>
+      </div>
+    </div>
+    <div class="home-ind"></div>
+  </div>
+  <ul><li>Fastest path to the 12-month goal: one tap per unchanged set.</li><li>Hides the other sets of the lift — you see dots, not numbers.</li><li>Replace / Reorder / Skip / notes move into ⋯.</li></ul>
+</div>
+
+<!-- ================= B ================= -->
+<div class="col">
+  <h2><b>B.</b> Set Ladder</h2>
+  <p class="why">Today's set table, promoted to the whole screen. Every set is a tall row you can read at arm's length; the current row is outlined, done rows turn green, and rest runs inline under the last tick.</p>
+  <div class="phone">
+    <div class="notch"><span>9:41</span><span>●●● ▮</span></div>
+    <div class="sbar"><div class="x">✕</div><div class="meta"><b class="mono">24:18 · 3 / 10</b><span>Chest &amp; Triceps</span></div><div class="more">⋯</div></div>
+    <div class="prog"><i class="d"></i><i class="d"></i><i class="c"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="b-head">
+      <h2 class="b-name">Barbell Floor Press</h2>
+      <div class="b-sub"><span class="chip g">12 · 10 · 8 · 6</span><span class="chip">Rest 90s</span><span class="chip">Max 155</span></div>
+    </div>
+    <div class="b-cols"><span>Set</span><span>lb</span><span>Reps</span><span></span></div>
+    <div class="b-list">
+      <div class="b-row done"><span class="n">1</span><div class="f"><b class="mono">135</b><small>last 135</small></div><div class="f"><b class="mono">12</b><small>last 12</small></div><div class="ck">✓</div></div>
+      <div class="b-row cur ghost"><span class="n">2</span><div class="f"><b class="mono">140</b><small>last 135</small></div><div class="f"><b class="mono">10</b><small>last 10</small></div><div class="ck">○</div></div>
+      <div class="b-row ghost"><span class="n">3</span><div class="f"><b class="mono">145</b><small>last 140</small></div><div class="f"><b class="mono">8</b><small>last 8</small></div><div class="ck">○</div></div>
+      <div class="b-row ghost"><span class="n">4</span><div class="f"><b class="mono">150</b><small>last 145</small></div><div class="f"><b class="mono">6</b><small>last 6</small></div><div class="ck">○</div></div>
+    </div>
+    <div class="b-rest"><span>Resting</span><b class="mono">1:12</b><span>+15s</span></div>
+    <div class="b-foot"><button>‹ Prev</button><button>+ Set</button><button class="pri">Next ›</button></div>
+    <div class="home-ind"></div>
+  </div>
+  <ul><li>Closest to today — lowest build risk, reuses the existing rows.</li><li>Shows the whole lift at a glance, incl. last session per set.</li><li>Still asks you to aim at a row, not one fixed button.</li></ul>
+</div>
+
+<!-- ================= C ================= -->
+<div class="col">
+  <h2><b>C.</b> Rest Takeover</h2>
+  <p class="why">A two-state screen. While lifting it looks like A; the moment a set is logged the whole screen becomes the rest timer, with exactly what's next — so the phone is readable from the bench without picking it up.</p>
+  <div class="phone">
+    <div class="notch"><span>9:41</span><span>●●● ▮</span></div>
+    <div class="sbar"><div class="x">✕</div><div class="meta"><b class="mono">25:02 · 3 / 10</b><span>Barbell Floor Press</span></div><div class="more">⋯</div></div>
+    <div class="prog"><i class="d"></i><i class="d"></i><i class="c"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="c-top">
+      <div class="c-small">✓ Set 2 logged</div>
+      <div class="c-logged"><b>140 lb × 10</b> &nbsp;·&nbsp; +5 lb vs last time</div>
+    </div>
+    <div class="c-ring">
+      <svg viewBox="0 0 300 300"><circle cx="150" cy="150" r="136" fill="none" stroke="var(--ink-3)" stroke-width="16"/><circle cx="150" cy="150" r="136" fill="none" stroke="var(--accent)" stroke-width="16" stroke-linecap="round" stroke-dasharray="854" stroke-dashoffset="341"/></svg>
+      <div class="t"><b class="mono">0:54</b><span>Rest · of 1:30</span></div>
+    </div>
+    <div class="c-adj"><button>−15s</button><button>+15s</button></div>
+    <div class="c-up"><small>Up next · Set 3 of 4</small><h3>Barbell Floor Press</h3><p><b>145 lb × 8</b> &nbsp;·&nbsp; last 140 × 8</p></div>
+    <div class="c-cta"><button>Skip rest</button><button class="pri">Ready — set 3</button></div>
+    <div class="home-ind"></div>
+  </div>
+  <ul><li>Biggest gain is between sets, where most of a session is spent.</li><li>Pairs with A or B as the "lifting" state — it's a mode, not a full layout.</li><li>Respects the existing <code>autoRest</code> and rest-end green flash prefs.</li></ul>
+</div>
+
+<!-- ================= D ================= -->
+<div class="col">
+  <h2><b>D.</b> Block Pager</h2>
+  <p class="why">For tri-sets, supersets and giant sets. The block is one screen: a round tracker on top, a tab per station, and the current movement full-width with the next one peeking in from the right. Logging one auto-advances to the next movement in the round.</p>
+  <div class="phone">
+    <div class="notch"><span>9:41</span><span>●●● ▮</span></div>
+    <div class="sbar"><div class="x">✕</div><div class="meta"><b class="mono">31:40 · Block 3–5 of 10</b><span>Cable column · one station</span></div><div class="more">⋯</div></div>
+    <div class="prog"><i class="d"></i><i class="d"></i><i class="c"></i><i class="c"></i><i class="c"></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="d-head"><span class="ty">Tri-set · 3 rounds</span><span class="rd">Round 2 of 3</span></div>
+    <div class="d-rounds"><i class="d">R1 ✓</i><i class="c">R2</i><i>R3</i></div>
+    <div class="d-tabs"><span class="dn">A1 ✓</span><span class="on">A2</span><span>A3</span></div>
+    <div class="d-stage">
+      <div class="d-card main">
+        <span class="lbl">A2 · TUT 3-0-2</span>
+        <h3>Cable Crossover (high-to-low)</h3>
+        <span class="rx">3 × 12 &nbsp;·&nbsp; Last: 30 lb × 12</span>
+        <span class="st">Same stack — swap to D-handles</span>
+        <div class="d-pair"><div><b class="mono">30</b><small>lb / side</small></div><div><b class="mono">12</b><small>reps</small></div></div>
+        <button class="go">Log A2 → A3</button>
+      </div>
+      <div class="d-card peek">
+        <span class="lbl">A3</span>
+        <h3>Push-Ups</h3>
+        <span class="rx">3 × AMRAP</span>
+      </div>
+    </div>
+    <div class="d-foot">No rest until <b>A3</b> · then 90s</div>
+    <div class="home-ind"></div>
+  </div>
+  <ul><li>Grouped blocks are ~5 of every 10 exercises in the flagship blueprint (Pos 3–7).</li><li>Makes the station-anchoring visible ("same stack").</li><li>Only covers grouped blocks — needs A or B for standalone lifts.</li></ul>
+</div>
+
+</div>
+
+<div class="ref">
+  <h2>Shared to all four</h2>
+  <p>The bottom nav and session toolbar collapse into one thin bar (✕ to leave, time, position, ⋯ for Replace / Reorder / Skip / notes / guide). The dashed progress strip is the whole day. These directions are compatible: a likely build is <b>A or B for standalone lifts + C between sets + D for grouped blocks</b>, entered from today's list (which stays as the overview). Nothing here changes a program, a load or a day — suggestions stay suggestions.</p>
+</div>
+</body>
+</html>
