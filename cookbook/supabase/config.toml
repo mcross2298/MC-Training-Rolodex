@@ -1,0 +1,11 @@
+# Edge Function settings for the functions in supabase/functions/ (fleet audit
+# FLEET-SB-004). The project is shared with 4-Weeks-to-Open-, whose own
+# supabase/config.toml states its functions; this file states the Cookbook's.
+# `supabase functions deploy` reads verify_jwt from here, so a redeploy can no
+# longer silently flip it.
+project_id = "mikes-cookbook"
+
+# Called by the signed-in app only (mc-import.js sends the session token);
+# live value: true.
+[functions.fetch-recipe-source]
+verify_jwt = true

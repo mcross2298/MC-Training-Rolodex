@@ -1,0 +1,54 @@
+/* pmc-split-hub.css — the shared look of the Project Muscle Confusion split
+   hubs pmc-split3..6.html (fleet audit B-RED-001). Each page sets its colours
+   in one :root line just before this file loads:
+     --pa       accent            --pa-rgb   the accent as r,g,b
+     --pa-hero  hero gradient start   --pa-card  card gradient start
+     --pa-tab   idle week tab     --pa-crit  criteria chip text
+     --pa-ink   accent text on the Sand (light) ground
+     --pa-crit-op  criteria chip opacity (default 1)
+   pmc-split5/6 style their week tabs inline, which outranks the tab rules
+   here; that is how they looked before this file existed.
+   It loads where each page's inline <style> used to sit, before base.css,
+   so the cascade is unchanged. */
+*{box-sizing:border-box;margin:0;padding:0;font-family:var(--font-ui);}
+body{background:#0a0a0a;min-height:100vh;color:#fff;padding:0 0 60px;}
+.back-link{display:inline-block;color:var(--pa);text-decoration:none;font-size:var(--fs-sm);font-weight:700;background:rgba(var(--pa-rgb),0.1);padding:6px 14px;border-radius:20px;border:1px solid rgba(var(--pa-rgb),0.3);margin:20px 16px;letter-spacing:0.04em;min-height:48px;display:inline-flex;align-items:center;box-sizing:border-box;}
+.hero{background:linear-gradient(135deg,var(--pa-hero),#0d0618);padding:28px 20px 24px;border-bottom:1px solid rgba(var(--pa-rgb),0.15);}
+.hero-inner{max-width:680px;margin:0 auto;}
+.eyebrow{font-size:var(--fs-sm);font-weight:900;letter-spacing:0.14em;color:var(--pa);text-transform:uppercase;margin-bottom:8px;}
+.title{font-size:26px;font-weight:900;color:#fff;letter-spacing:-0.02em;margin-bottom:4px;}
+.subtitle{font-size:var(--fs-xs);color:#787165;line-height:1.5;}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+.pill{background:rgba(var(--pa-rgb),0.1);border:1px solid rgba(var(--pa-rgb),0.2);border-radius:20px;padding:4px 12px;font-size:var(--fs-2xs);font-weight:800;color:var(--pa);letter-spacing:0.06em;text-transform:uppercase;}
+.week-tabs{background:#0a0a0a;border-bottom:1px solid rgba(var(--pa-rgb),0.1);padding:0 12px;position:sticky;top:0;z-index:8;}
+.wtabs{max-width:680px;margin:0 auto;display:flex;}
+.wtab{flex:1;padding:13px 8px;border:none;cursor:pointer;font-weight:900;font-size:var(--fs-sm);background:transparent;color:var(--pa-tab);border-bottom:3px solid transparent;text-align:center;letter-spacing:0.06em;}
+.wtab.active{color:var(--pa);border-bottom-color:var(--pa);background:rgba(255,255,255,0.07);}
+.wtab:active{transform:scale(0.96);}
+.content{max-width:680px;margin:20px auto 0;padding:0 16px;}
+.section-head{font-size:var(--fs-2xs);font-weight:900;letter-spacing:0.22em;color:var(--pa);text-transform:uppercase;margin:0 0 12px;display:flex;align-items:center;gap:8px;}
+.section-head::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(var(--pa-rgb),0.3),transparent);}
+.workout-card{display:block;text-decoration:none;color:inherit;border-radius:var(--r-lg);padding:18px 20px;margin-bottom:12px;position:relative;overflow:hidden;transition:transform 0.15s;background:linear-gradient(135deg,var(--pa-card),#0d0618);border:1px solid rgba(var(--pa-rgb),0.22);}
+.workout-card:active{transform:scale(0.98);}
+.wc-tag{font-size:var(--fs-2xs);font-weight:900;letter-spacing:0.18em;padding:3px 9px;border-radius:5px;text-transform:uppercase;margin-bottom:10px;display:inline-block;background:rgba(var(--pa-rgb),0.15);color:var(--pa);border:1px solid rgba(var(--pa-rgb),0.25);}
+.wc-name{font-size:19px;font-weight:900;color:#fff;margin-bottom:4px;padding-right:40px;letter-spacing:-0.01em;}
+.wc-focus{font-size:var(--fs-2xs);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:8px;color:var(--pa);}
+.wc-criteria{display:flex;gap:5px;flex-wrap:wrap;}
+.crit{font-size:var(--fs-2xs);font-weight:800;padding:2px 7px;border-radius:var(--r-xs);letter-spacing:0.04em;text-transform:uppercase;background:rgba(var(--pa-rgb),0.1);color:var(--pa-crit);border:1px solid rgba(var(--pa-rgb),0.2);opacity:var(--pa-crit-op,1);}
+.wc-arrow{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:rgba(var(--pa-rgb),0.15);border:1px solid rgba(var(--pa-rgb),0.2);display:flex;align-items:center;justify-content:center;font-size:var(--fs-sm);color:#fff;}
+
+/* ── SAND LIGHT MODE (Phase 7) ─────────────────────────────────────────── */
+html[data-theme="light"] body{background:#f5f2ec;color:#1c1a17;}
+html[data-theme="light"] .hero{background:linear-gradient(135deg,rgba(var(--pa-rgb),0.16),rgba(245,242,236,0.5));border-bottom-color:rgba(var(--pa-rgb),0.25);}
+html[data-theme="light"] .title{color:#1c1a17;}
+html[data-theme="light"] .subtitle{color:#6b6459;}
+html[data-theme="light"] .pill{color:var(--pa-ink);}
+html[data-theme="light"] .week-tabs{background:#f5f2ec;}
+html[data-theme="light"] .wtab.active{background:rgba(28,26,23,0.05);}
+html[data-theme="light"] .section-head{color:var(--pa-ink);}
+html[data-theme="light"] .wc-name{color:#1c1a17;}
+html[data-theme="light"] .wc-arrow{background:rgba(28,26,23,0.06);color:#1c1a17;}
+html[data-theme="light"] .crit{color:var(--pa-ink);}
+html[data-theme="light"] .workout-card{background:linear-gradient(135deg,rgba(var(--pa-rgb),0.1),#faf7f0);}
+html[data-theme="light"] .wc-tag{color:var(--pa-ink);}
+html[data-theme="light"] .wc-focus{color:var(--pa-ink);}

@@ -1,0 +1,41 @@
+/* split-hub.css — the five MC split hubs (mc-split1..5.html), fleet audit B-RED-001.
+   Each page sets its own accent in one :root line: --sh-acc (hex), --sh-rgb (r,g,b),
+   --sh-g1/--sh-g2 (hero gradient stops) and --sh-ink (light-theme text). The week
+   tabs stay gold on every split, as they always did. */
+*{box-sizing:border-box;margin:0;padding:0;font-family:var(--font-ui);}
+body{background:#0a0a0a;min-height:100vh;color:#fff;padding:0 0 60px;}
+.back-link{display:inline-block;color:var(--sh-acc);text-decoration:none;font-size:var(--fs-sm);font-weight:700;background:rgba(var(--sh-rgb),0.1);padding:6px 14px;border-radius:20px;border:1px solid rgba(var(--sh-rgb),0.3);margin:20px 16px;min-height:48px;display:inline-flex;align-items:center;box-sizing:border-box;}
+.hero{background:linear-gradient(135deg,var(--sh-g1),var(--sh-g2));padding:26px 20px 22px;border-bottom:1px solid rgba(var(--sh-rgb),0.15);}
+.hero-inner{max-width:680px;margin:0 auto;}
+.eyebrow{font-size:var(--fs-sm);font-weight:900;letter-spacing:0.14em;color:var(--sh-acc);text-transform:uppercase;margin-bottom:8px;}
+.title{font-size:var(--fs-title);font-weight:900;color:#fff;letter-spacing:-0.02em;margin-bottom:4px;}
+.subtitle{font-size:var(--fs-xs);color:#787165;}
+.pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px;}
+.pill{background:rgba(var(--sh-rgb),0.1);border:1px solid rgba(var(--sh-rgb),0.2);border-radius:20px;padding:4px 11px;font-size:var(--fs-2xs);font-weight:800;color:var(--sh-acc);text-transform:uppercase;letter-spacing:0.06em;}
+.content{max-width:680px;margin:20px auto 0;padding:0 16px;}
+.sec-head{font-size:var(--fs-sm);font-weight:900;letter-spacing:0.14em;color:var(--sh-acc);text-transform:uppercase;margin:0 0 12px;display:flex;align-items:center;gap:8px;}
+.sec-head::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(var(--sh-rgb),0.3),transparent);}
+.note-box{background:rgba(var(--sh-rgb),0.06);border-left:3px solid var(--sh-acc);border-radius:0 8px 8px 0;padding:11px 14px;margin-bottom:16px;font-size:var(--fs-xs);color:rgba(var(--sh-rgb),1);line-height:1.6;}
+.wcard{display:block;text-decoration:none;color:inherit;border-radius:var(--r-lg);padding:18px 20px;margin-bottom:11px;position:relative;overflow:hidden;transition:transform 0.15s;background:linear-gradient(135deg,rgba(var(--sh-rgb),0.06),var(--sh-g2));border:1px solid rgba(var(--sh-rgb),0.22);}
+.wcard:active{transform:scale(0.98);}
+.wcard-tag{font-size:var(--fs-2xs);font-weight:900;letter-spacing:0.18em;padding:3px 9px;border-radius:5px;text-transform:uppercase;margin-bottom:9px;display:inline-block;background:rgba(var(--sh-rgb),0.15);color:var(--sh-acc);border:1px solid rgba(var(--sh-rgb),0.25);}
+.wcard-name{font-size:19px;font-weight:900;color:#fff;margin-bottom:4px;padding-right:40px;letter-spacing:-0.01em;}
+.wcard-meta{font-size:var(--fs-xs);color:#787165;line-height:1.5;padding-right:40px;}
+.wcard-arrow{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:rgba(var(--sh-rgb),0.15);border:1px solid rgba(var(--sh-rgb),0.2);display:flex;align-items:center;justify-content:center;font-size:var(--fs-sm);color:#fff;}
+
+.week-tabs{display:flex;gap:8px;padding:14px 16px 0;max-width:680px;margin:0 auto;}
+.week-tab{flex:1;min-height:48px;padding:10px 0;border:none;border-radius:10px;font-size:var(--fs-sm);font-weight:800;cursor:pointer;letter-spacing:0.04em;background:rgba(255,255,255,0.06);color:#797267;transition:all 0.15s;}
+.week-tab.active{background:rgba(245,200,66,0.15);color:#f5c842;border:1px solid rgba(245,200,66,0.3);}
+
+html[data-theme="light"] body{background:#f5f2ec;color:#1c1a17;}
+html[data-theme="light"] .hero{background:linear-gradient(135deg,rgba(var(--sh-rgb),0.16),rgba(245,242,236,0.5));border-bottom-color:rgba(var(--sh-rgb),0.22);}
+html[data-theme="light"] .title{color:#1c1a17;}
+html[data-theme="light"] .subtitle{color:#6b6459;}
+html[data-theme="light"] .note-box{background:rgba(var(--sh-rgb),0.08);color:var(--sh-ink);}
+html[data-theme="light"] .wcard{background:linear-gradient(135deg,rgba(var(--sh-rgb),0.09),#faf7f0);border-color:rgba(var(--sh-rgb),0.24);}
+html[data-theme="light"] .wcard-tag{color:var(--sh-ink);}
+html[data-theme="light"] .wcard-name{color:#1c1a17;}
+html[data-theme="light"] .wcard-meta{color:#6b6459;}
+html[data-theme="light"] .wcard-arrow{color:#1c1a17;}
+html[data-theme="light"] .week-tab{background:rgba(28,26,23,0.05);color:#8a8377;}
+html[data-theme="light"] .week-tab.active{background:rgba(var(--sh-rgb),0.16);border-color:rgba(var(--sh-rgb),0.35);color:#f5c842;}
