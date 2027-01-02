@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Family icon grid (motion-family-roadmap.md): 512 canvas, radius 128,
+       mark in the centred 352 box, 40-wide round strokes, flat ground, no text. -->
+  <rect width="512" height="512" rx="128" fill="#0b0b0d"/>
+  <path d="M104 216v80M168 176v160M344 176v160M408 216v80M168 256h176"
+        fill="none" stroke="#d4af37" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
